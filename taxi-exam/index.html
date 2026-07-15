@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4a6cf7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="計程車模擬考 — 手機最佳化題庫練習，涵蓋交通法規、地理環境、職業道德，隨時隨地練習考照。">
+  <title>計程車模擬考 | 駕照題庫練習</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a6cf7'><path d='M5 11l1.5-4.5h11L19 11M3 18h18v-7H3z'/><circle cx='7' cy='17' r='2'/><circle cx='17' cy='17' r='2'/></svg>">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ═══ Header ═══ -->
+    <header class="app-header">
+      <h1>
+        <svg data-lucide="car" class="icon" style="width:24px;height:24px"></svg>
+        計程車模擬考
+      </h1>
+    </header>
+
+    <!-- ═══ SCREEN: Home ═══ -->
+    <div id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="hero-icon">
+          <svg data-lucide="graduation-cap" style="width:32px;height:32px"></svg>
+        </div>
+        <h2>考照題庫練習</h2>
+        <p>精選題庫 · 計時測驗 · 錯題複習<br>手機友善設計，隨時隨地練習</p>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-item">
+          <div class="icon"><svg data-lucide="book-open" style="width:24px;height:24px"></svg></div>
+          <div class="label">題庫總數</div>
+          <div class="value" id="total-questions">0</div>
+        </div>
+        <div class="info-item">
+          <div class="icon"><svg data-lucide="folder" style="width:24px;height:24px"></svg></div>
+          <div class="label">科目</div>
+          <div class="value" id="total-categories">0</div>
+        </div>
+        <div class="info-item">
+          <div class="icon"><svg data-lucide="bar-chart-3" style="width:24px;height:24px"></svg></div>
+          <div class="label">測驗次數</div>
+          <div class="value" id="exam-count">0</div>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-btn" id="btn-start-exam">
+          <div class="menu-icon blue"><svg data-lucide="play-circle" style="width:24px;height:24px"></svg></div>
+          <div class="menu-text">
+            <div class="title">開始模擬考</div>
+            <div class="desc">選擇科目，進行計時測驗</div>
+          </div>
+          <svg data-lucide="chevron-right" class="menu-arrow" style="width:20px;height:20px"></svg>
+        </button>
+
+        <button class="menu-btn" id="btn-review-errors">
+          <div class="menu-icon green"><svg data-lucide="refresh-cw" style="width:24px;height:24px"></svg></div>
+          <div class="menu-text">
+            <div class="title">錯題複習</div>
+            <div class="desc">檢視上次答錯的題目</div>
+          </div>
+          <svg data-lucide="chevron-right" class="menu-arrow" style="width:20px;height:20px"></svg>
+        </button>
+
+        <button class="menu-btn" id="btn-history">
+          <div class="menu-icon orange"><svg data-lucide="bar-chart-3" style="width:24px;height:24px"></svg></div>
+          <div class="menu-text">
+            <div class="title">測驗記錄</div>
+            <div class="desc">查看歷史成績與統計</div>
+          </div>
+          <svg data-lucide="chevron-right" class="menu-arrow" style="width:20px;height:20px"></svg>
+        </button>
+
+        <button class="menu-btn" id="btn-settings">
+          <div class="menu-icon red"><svg data-lucide="settings" style="width:24px;height:24px"></svg></div>
+          <div class="menu-text">
+            <div class="title">設定</div>
+            <div class="desc">調整題數、計時等偏好</div>
+          </div>
+          <svg data-lucide="chevron-right" class="menu-arrow" style="width:20px;height:20px"></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN: Category Selection ═══ -->
+    <div id="screen-category" class="screen">
+      <button class="back-btn" id="btn-back-from-category">
+        <svg data-lucide="arrow-left" style="width:20px;height:20px"></svg>
+        返回
+      </button>
+
+      <h2 style="font-size:1.2rem;margin-bottom:16px">選擇考試科目</h2>
+
+      <div class="category-grid" id="category-list"></div>
+
+      <button class="btn btn-primary mt-20" id="btn-start-from-cat">
+        <svg data-lucide="play" style="width:20px;height:20px"></svg>
+        開始測驗
+      </button>
+    </div>
+
+    <!-- ═══ SCREEN: Exam ═══ -->
+    <div id="screen-exam" class="screen">
+      <div class="exam-header">
+        <span class="exam-progress-text" id="exam-progress">第 1 / 10 題</span>
+        <span class="exam-timer" id="exam-timer">
+          <svg data-lucide="clock" style="width:16px;height:16px"></svg>
+          1:00
+        </span>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-category-tag" id="q-category">交通法規</span>
+        <div class="question-text" id="q-text">題目載入中…</div>
+      </div>
+
+      <div class="option-list" id="option-list"></div>
+
+      <div class="explanation-box hidden" id="explanation-box"></div>
+
+      <div class="exam-actions">
+        <button class="btn btn-primary" id="btn-confirm-answer">
+          <svg data-lucide="check" style="width:20px;height:20px"></svg>
+          確認作答
+        </button>
+        <button class="btn btn-secondary hidden" id="btn-next-question">
+          <svg data-lucide="arrow-right" style="width:20px;height:20px"></svg>
+          下一題
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN: Result ═══ -->
+    <div id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="result-icon pass" id="result-icon">
+          <svg data-lucide="award" style="width:40px;height:40px"></svg>
+        </div>
+        <div class="result-score" id="result-score">0<span class="total">% (10 題)</span></div>
+        <div class="result-status pass" id="result-status">🎉 恭喜通過！</div>
+        <div class="result-detail" id="result-detail">及格門檻：7/10 題</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green"><svg data-lucide="check-circle" style="width:22px;height:22px"></svg></div>
+          <div class="stat-value" id="stat-correct">0</div>
+          <div class="stat-label">答對</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><svg data-lucide="x-circle" style="width:22px;height:22px"></svg></div>
+          <div class="stat-value" id="stat-wrong">0</div>
+          <div class="stat-label">答錯</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><svg data-lucide="help-circle" style="width:22px;height:22px"></svg></div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">總題數</div>
+        </div>
+      </div>
+
+      <div class="exam-actions">
+        <button class="btn btn-success" id="btn-review-now">
+          <svg data-lucide="refresh-cw" style="width:20px;height:20px"></svg>
+          檢視錯題
+        </button>
+        <button class="btn btn-primary" id="btn-try-again">
+          <svg data-lucide="rotate-cw" style="width:20px;height:20px"></svg>
+          再考一次
+        </button>
+      </div>
+      <button class="btn btn-secondary mt-12" id="btn-back-home-from-result">
+        <svg data-lucide="home" style="width:20px;height:20px"></svg>
+        回到首頁
+      </button>
+    </div>
+
+    <!-- ═══ SCREEN: Review ═══ -->
+    <div id="screen-review" class="screen">
+      <button class="back-btn" id="btn-back-from-review">
+        <svg data-lucide="arrow-left" style="width:20px;height:20px"></svg>
+        返回
+      </button>
+
+      <h2 style="font-size:1.2rem;margin-bottom:16px">
+        <svg data-lucide="refresh-cw" style="width:20px;height:20px;vertical-align:middle"></svg>
+        錯題複習
+      </h2>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+
+    <!-- ═══ SCREEN: History ═══ -->
+    <div id="screen-history" class="screen">
+      <button class="back-btn" id="btn-back-from-history">
+        <svg data-lucide="arrow-left" style="width:20px;height:20px"></svg>
+        返回
+      </button>
+
+      <div class="stats-header">
+        <div style="display:flex;gap:16px;justify-content:center;margin-bottom:16px">
+          <div>
+            <div class="big-num" id="stats-exam-count">0</div>
+            <div class="big-label">測驗次數</div>
+          </div>
+          <div>
+            <div class="big-num" id="stats-avg-score">0%</div>
+            <div class="big-label">平均分數</div>
+          </div>
+          <div>
+            <div class="big-num" id="stats-best-score">0%</div>
+            <div class="big-label">最高分數</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin-bottom:12px">測驗記錄</h2>
+
+      <div class="review-list" id="history-list"></div>
+    </div>
+
+    <!-- ═══ SCREEN: Settings ═══ -->
+    <div id="screen-settings" class="screen">
+      <button class="back-btn" id="btn-back-from-settings">
+        <svg data-lucide="arrow-left" style="width:20px;height:20px"></svg>
+        返回
+      </button>
+
+      <h2 style="font-size:1.2rem;margin-bottom:20px">
+        <svg data-lucide="settings" style="width:20px;height:20px;vertical-align:middle"></svg>
+        設定
+      </h2>
+
+      <div class="settings-group">
+        <div class="group-title">考試設定</div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <svg data-lucide="list" style="width:20px;height:20px" class="icon"></svg>
+            每回題數
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="setting-count-display" style="font-weight:700;min-width:24px;text-align:center">10</span>
+            <input type="range" id="setting-count" min="5" max="50" value="10" style="width:100px;accent-color:#4a6cf7">
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <svg data-lucide="clock" style="width:20px;height:20px" class="icon"></svg>
+            每題時限（秒）
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="setting-time-display" style="font-weight:700;min-width:24px;text-align:center">90</span>
+            <input type="range" id="setting-time" min="15" max="120" step="5" value="90" style="width:100px;accent-color:#4a6cf7">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="group-title">資料管理</div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <svg data-lucide="trash-2" style="width:20px;height:20px;color:#ff4757"></svg>
+            清除測驗記錄
+          </div>
+          <button class="btn btn-danger btn-sm" id="btn-clear-history" style="width:auto">清除</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ Footer ═══ -->
+  <footer style="text-align:center;padding:32px 16px 16px;font-size:0.8rem;color:#999;line-height:1.8;border-top:1px solid #e8ecf0;margin-top:32px">
+    <div>Copyright © 2026 麥克看世界</div>
+    <div>
+      資料出處：
+      <a href="https://www.npa.gov.tw/" target="_blank" rel="noopener noreferrer" style="color:#4a6cf7;text-decoration:none;font-weight:600">
+        內政部警政署
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
